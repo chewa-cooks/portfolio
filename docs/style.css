@@ -20,10 +20,9 @@ nav .pill{padding:10px 21px}
 .hero{background:linear-gradient(90deg,#fff9e8a8,transparent 55%),url(lake.webp) center bottom/100% 100% no-repeat #ffe7b7;display:flex;min-height:clamp(455px,36vw,710px);padding:46px 0 78px}
 .location{gap:7px;font-size:.92rem;font-weight:700}
 h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.052em;line-height:1.12}
-h1{font-size:clamp(4.4rem,6.9vw,7rem);margin:11px 0 15px}
+h1{font-size:clamp(4.4rem,6.9vw,7rem);margin:11px 0 26px}
 em{font-family:DM,Georgia,serif;letter-spacing:-.04em}
 em span{color:#df6026}
-.hero p{max-width:min(44vw,485px);font-size:clamp(1.06rem,1.28vw,1.25rem);margin-bottom:26px}
 .block{padding:clamp(46px,5vw,76px) 0}
 h2{font-size:clamp(2.4rem,3.7vw,3.5rem)}
 .heading,h2{margin-bottom:30px}
@@ -69,7 +68,6 @@ dialog::backdrop{background:#09231edb}
 nav{flex-wrap:wrap;height:106px;padding:10px 0}.links{order:3;width:100%;justify-content:space-between;font-size:.91rem}.brand{font-size:1.2rem}.brand svg{width:34px}nav .pill{padding:8px 15px;font-size:.87rem}
 .hero{display:block;padding:40px 0 clamp(195px,52vw,280px);background:linear-gradient(#ffefcd 0%,#ffeaca 48%,transparent 66%),url(lake.webp) right bottom/auto clamp(220px,57vw,320px) no-repeat #ffebbf}
 h1{font-size:clamp(3.45rem,13vw,4.6rem)}
-.hero p{max-width:480px;font-size:1rem;margin-bottom:18px}
 .heading{align-items:start;flex-direction:column;gap:8px;margin-bottom:20px}
 .heading small{font-size:0}.heading small:after{content:'Select a role for details';font-size:.9rem}
 .job button{grid-template-columns:46px 1fr 30px;gap:2px 12px;padding:18px 0}.logo{height:46px}.logo img{width:36px}
