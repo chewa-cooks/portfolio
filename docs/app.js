@@ -1,5 +1,5 @@
 const jobs=[
- ['Blue J','bluej.png','Customer Success','Jan 2027 – Present','I help customers get comfortable using Blue J for tax research and make it part of their day-to-day work.'],
+ ['Blue J','bluej.png','Customer Success','Jan 2027 – Present','I focus on helping customers implement Blue J, adopt it across their teams, and get more value from it in their day-to-day tax research.'],
  ['Salesforce','salesforce.svg','Account Executive','Jul 2024 – Dec 2025','I sold the full Salesforce product suite to small businesses, working with business leaders to align technology investments with their sales, marketing and customer service priorities.',[
   ['sales','Sales Cloud'],['service','Service Cloud'],['marketing','Marketing Cloud'],['slack','Slack'],['tableau','Tableau'],['heroku','Heroku'],['agentforce','Agentforce']
  ]],
