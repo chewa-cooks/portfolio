@@ -184,7 +184,7 @@ dialog.addEventListener('touchend',e=>{
  const dx=end.clientX-touchStart.clientX,dy=end.clientY-touchStart.clientY
  touchStart=null
  if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy))return
- e.preventDefault()
+ if(e.cancelable)e.preventDefault()
  goToPage(page+(dx<0?1:-1))
 },{passive:false})
 
