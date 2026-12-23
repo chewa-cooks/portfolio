@@ -5,7 +5,9 @@
 // Start the main URL at the hero on reload. Keep section links and history navigation native.
 window.addEventListener('pageshow', event => {
   if (event.persisted || location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
-  window.scrollTo({top: 0, behavior: 'instant'})
+  requestAnimationFrame(() => {
+    if (!location.hash) window.scrollTo({top: 0, behavior: 'instant'})
+  })
 }, {once:true})
 </script>
 <title>Jed Chua · Portfolio</title>
