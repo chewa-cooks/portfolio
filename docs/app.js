@@ -1,9 +1,9 @@
 const jobs=[
- ['Blue J','bluej.png','Customer Success','Present','I help customers get comfortable using Blue J for tax research and make it part of their day-to-day work.'],
- ['Salesforce','salesforce.svg','Account Executive','Jul 2024 – Dec 2025','I sold Salesforce products to small businesses, helping teams manage sales, support customers and run marketing campaigns.',[
+ ['Blue J','bluej.png','Customer Success','Jan 2027 – Present','I help customers get comfortable using Blue J for tax research and make it part of their day-to-day work.'],
+ ['Salesforce','salesforce.svg','Account Executive','Jul 2024 – Dec 2025','I sold the full Salesforce product suite to small businesses, working with business leaders to align technology investments with their sales, marketing and customer service priorities.',[
   ['sales','Sales Cloud'],['service','Service Cloud'],['marketing','Marketing Cloud'],['slack','Slack'],['tableau','Tableau'],['heroku','Heroku'],['agentforce','Agentforce']
  ]],
- ['Cloudflare','cloudflare.svg','Senior Enterprise Business Development Representative','Jun 2022 – Jul 2024','I reached out to enterprise teams to learn how they protected their apps, delivered content and managed employee access. I connected them with Cloudflare specialists to explore the right services.',[
+ ['Cloudflare','cloudflare.svg','Senior Enterprise Business Development Representative','Jun 2022 – Jul 2024','I managed outbound prospecting for my enterprise accounts, from researching target companies to qualifying opportunities. I spoke with IT and security leaders about how they protected applications, delivered content and managed employee access.',[
   ['ddos','DDoS Protection'],['waf','Web Application Firewall'],['cdn','CDN'],['access','Zero Trust Access'],['workers','Workers']
  ]],
  ['TD Canada Trust','','Retail & Small Business Banking','2017 – 2022','I started as a teller, helping customers with everyday banking. As a Small Business Account Manager, I advised owners on credit and emergency funding. I later became a Loyalty and Advice Specialist, helping businesses across Canada arrange loans and piloting TD’s online application system.<ul class="career"><li>Teller · 2017–2020</li><li>Small Business Account Manager · 2020–2021</li><li>Loyalty and Advice Specialist · 2021–2022</li></ul>']];
