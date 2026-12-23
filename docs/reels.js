@@ -1,7 +1,8 @@
 for(const reel of document.querySelectorAll('.reel')){
  const group=reel.closest('.reveal').id
- const url='media/'+group
- const files=highlights[group]||[]
+ const url='https://jed-highlights-83jf.jocundseed8193.chatgpt.site/reels/'+group
+ const fallback=highlights[group]||[]
+ let files=fallback
  let index=0
  reel.innerHTML=`<div class="stage"></div>
  <div class="controls" hidden><button>Previous</button><span aria-live="polite"></span><button>Next</button></div>
@@ -14,7 +15,8 @@ for(const reel of document.querySelectorAll('.reel')){
   const file=files[index]
   controls.hidden=files.length<2
   count.textContent=(index+1)+' / '+files.length
-  if(!file){reel.hidden=true;return}
+  reel.hidden=!file
+  if(!file)return
   const video=/\.(mov|webm|mp4)$/.test(file)
   const media=document.createElement(video?'video':'img')
   media.src=file==='softball.png'?file:url+'/'+file
@@ -58,4 +60,30 @@ for(const reel of document.querySelectorAll('.reel')){
   start=null
  }
  render()
+ let loading=false
+ async function refresh(){
+  if(loading||document.hidden)return
+  loading=true
+  try{
+   const res=await fetch(url,{cache:'no-store',credentials:'omit'})
+   if(!res.ok)return
+   const data=await res.json()
+   const available=data.files.filter(name=>/^\d{13}-[a-f0-9-]{36}\.(jpg|png|gif|webp|mp4|webm|mov)$/.test(name))
+   const previous=files[index]
+   const nextFiles=[...available,...fallback]
+   if(JSON.stringify(files)===JSON.stringify(nextFiles))return
+   const playing=stage.querySelector('video')
+   if(playing&&!playing.paused&&nextFiles.includes(previous))return
+   const keep=index!==0&&nextFiles.includes(previous)
+   files=nextFiles
+   index=keep?files.indexOf(previous):0
+   status.textContent=''
+   render()
+  }catch{/* Keep the last working gallery when offline. */}
+  finally{loading=false}
+ }
+ refresh()
+ document.addEventListener('visibilitychange',refresh)
+ window.addEventListener('pageshow',refresh)
+ setInterval(refresh,60000)
 }
