@@ -120,61 +120,97 @@ closePreview.onclick=()=>dialog.close()
 dialog.onclick=e=>{
  if(e.target===dialog || e.target.matches('.project-view img'))dialog.close()
 }
-const cookbook=[...document.querySelectorAll('#chewa .shot')]
-let page=0
-function openScreen(button){
- const image=button.querySelector('img')
- const copy=image.cloneNode()
- copy.loading='eager'
- dialog.querySelector('img').replaceWith(copy)
- dialog.setAttribute('aria-label',button.textContent.trim()||image.alt)
-}
+const navigation=document.createElement('div')
+navigation.className='slide-nav'
+navigation.innerHTML=`<button aria-label="Previous photo">‹</button>
+ <span aria-live="polite" aria-atomic="true"></span>
+ <button aria-label="Next photo">›</button>`
+closePreview.before(navigation)
+const [previousSlide,counter,nextSlide]=navigation.children
+let slides=[],page=0
+previousSlide.onclick=()=>goToPage(page-1)
+nextSlide.onclick=()=>goToPage(page+1)
+
 function goToPage(i){
- page=(i+cookbook.length)%cookbook.length
- openScreen(cookbook[page])
+ page=(i+slides.length)%slides.length
+ const button=slides[page]
+ const copy=button.querySelector('img').cloneNode()
+ copy.loading='eager'
+ copy.draggable=false
+ dialog.classList.remove('zoomed')
+ zoom.textContent='Zoom in'
+ dialog.querySelector('img').replaceWith(copy)
+ dialog.querySelector('.pan')?.scrollTo(0,0)
+ dialog.setAttribute('aria-label',button.textContent.trim()||copy.alt)
+ counter.textContent=(page+1)+' / '+slides.length
  dialog.querySelectorAll('.tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===page))
 }
-function previewCookbook(i){
- const frame=document.createElement('div')
- frame.className='cook-preview'
- dialog.append(frame)
- frame.append(dialog.querySelector('img'))
+function addCookbookControls(frame){
  const tabs=document.createElement('div')
  tabs.className='tabs'
  frame.append(tabs)
  function control(parent,name,action){
-   const button=document.createElement('button')
-   button.setAttribute('aria-label',name)
-   button.onclick=action
-   parent.append(button)
+  const button=document.createElement('button')
+  button.setAttribute('aria-label',name)
+  button.onclick=action
+  parent.append(button)
  }
  control(frame,'Previous screen',()=>goToPage(page-1))
  ;['Pantry','Cookbook','Recipe'].forEach((name,n)=>control(tabs,name,()=>goToPage(n)))
- goToPage(i)
 }
+
+let touchStart=null,wheelDistance=0,lastWheel=0
 dialog.onclose=()=>{
  const frame=dialog.querySelector('.cook-preview,.pan')
  if(frame){dialog.append(frame.querySelector('img'));frame.remove()}
  dialog.classList.remove('project-view','zoomed')
- zoom.textContent='Zoom in'
+ slides=[]
+ touchStart=null
+ wheelDistance=lastWheel=0
 }
 dialog.onkeydown=e=>{
- if(!dialog.querySelector('.cook-preview'))return
- if(e.key==='ArrowLeft')goToPage(page-1)
- if(e.key==='ArrowRight')goToPage(page+1)
+ if(!slides.length||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ goToPage(page+(e.key==='ArrowLeft'?-1:1))
 }
+// Leave native panning and pinch zoom alone when the image is enlarged.
+dialog.ontouchstart=e=>{
+ touchStart=slides.length && e.touches.length===1 && !dialog.classList.contains('zoomed')
+  ? e.touches[0] : null
+}
+dialog.addEventListener('touchend',e=>{
+ if(!touchStart)return
+ const end=e.changedTouches[0]
+ const dx=end.clientX-touchStart.clientX,dy=end.clientY-touchStart.clientY
+ touchStart=null
+ if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy))return
+ e.preventDefault()
+ goToPage(page+(dx<0?1:-1))
+},{passive:false})
+
+// Count a trackpad swipe and its momentum as one step.
+dialog.addEventListener('wheel',e=>{
+ if(!slides.length||e.ctrlKey||dialog.classList.contains('zoomed'))return
+ e.preventDefault()
+ const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+ if(e.timeStamp-lastWheel>160)wheelDistance=0
+ lastWheel=e.timeStamp
+ if(Math.abs(wheelDistance)>=40)return
+ wheelDistance+=delta*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+ if(Math.abs(wheelDistance)>=40)goToPage(page+Math.sign(wheelDistance))
+},{passive:false})
+
 for(const button of document.querySelectorAll('.shot')){
  button.onclick=()=>{
-  const i=cookbook.indexOf(button)
-  if(i>=0)previewCookbook(i)
-  else {
-   openScreen(button)
-   const pan=document.createElement('div')
-   pan.className='pan'
-   pan.append(dialog.querySelector('img'))
-   dialog.append(pan)
-  }
+  slides=[...button.closest('.gallery').querySelectorAll('.shot')]
+  const frame=document.createElement('div')
+  const cookbook=button.closest('#chewa')
+  frame.className=cookbook?'cook-preview':'pan'
+  dialog.append(frame)
+  frame.append(dialog.querySelector('img'))
+  if(cookbook)addCookbookControls(frame)
   dialog.classList.add('project-view')
+  goToPage(slides.indexOf(button))
   dialog.showModal()
  }
 }

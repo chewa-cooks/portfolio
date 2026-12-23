@@ -252,3 +252,22 @@ dialog.project-view .pan img.mully-screen{width:min(90vw,35.7dvh);max-height:non
  dialog.project-view.zoomed .pan img.mully-screen{width:165%}
 }
 
+dialog .slide-nav{display:none}
+dialog.project-view{min-width:min(260px,94vw)}
+dialog.project-view>button[autofocus]{height:44px;margin:0 0 6px auto;padding:0 6px}
+.project-view .slide-nav{
+ display:flex;align-items:center;position:absolute;top:12px;left:50%;transform:translateX(-50%);
+ font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.slide-nav button{width:44px;height:44px;margin:0;border-radius:50%;text-align:center;font:30px/1 Arial}
+.slide-nav button:is(:hover,:focus-visible){background:var(--soft)}
+.slide-nav span{min-width:40px;text-align:center}
+.project-view:not(.zoomed) :is(.pan,.cook-preview){touch-action:pan-y pinch-zoom}
+@media(max-width:760px),(pointer:coarse){
+ .project-view .slide-nav{top:4px}
+ dialog.project-view>button[autofocus],dialog.project-view>.zoom{margin:3px 0 3px auto;padding:0 10px;font-size:.9rem}
+}
+@media(max-width:340px){
+ .slide-nav button{width:38px}
+ dialog.project-view>button[autofocus],dialog.project-view>.zoom{padding:0 5px;font-size:.8rem}
+}
