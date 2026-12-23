@@ -5,6 +5,11 @@ header{position:fixed;top:16px;inset-inline:0;z-index:20;pointer-events:none}
 header nav.wrap{pointer-events:auto;width:min(90%,1150px);height:68px;flex-wrap:nowrap;border-radius:40px;padding:0 14px 0 20px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid #ffffff40;box-shadow:0 5px 20px #0b2d3410}
 nav .links{order:0;width:auto;gap:clamp(15px,3.5vw,56px)}
 nav .links a{position:relative;padding:10px 0}
+nav a[href="#interests"] span+span{display:none}
+@media(max-width:480px){
+ nav a[href="#interests"] span:first-child{display:none}
+ nav a[href="#interests"] span+span{display:inline}
+}
 nav .links a:hover{text-decoration:none}
 .links a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .24s}
 .links a:is(:hover,[aria-current]):after{transform:scaleX(1)}
