@@ -117,7 +117,9 @@ zoom.onclick=()=>{
  if(!enlarged)dialog.querySelector('.pan').scrollTo(0,0)
 }
 closePreview.onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onclick=e=>{
+ if(e.target===dialog || e.target.matches('.project-view img'))dialog.close()
+}
 const cookbook=[...document.querySelectorAll('#chewa .shot')]
 let page=0
 function openScreen(button){
@@ -150,39 +152,7 @@ function previewCookbook(i){
  ;['Pantry','Cookbook','Recipe'].forEach((name,n)=>control(tabs,name,()=>goToPage(n)))
  goToPage(i)
 }
-// A modal backdrop also targets the dialog. Check its actual bounds instead.
-let dismissTimer,fadeTimer,trackingPreview=false
-function insidePreview(event){
- const box=dialog.getBoundingClientRect()
- return event.clientX>=box.left && event.clientX<=box.right &&
-        event.clientY>=box.top && event.clientY<=box.bottom
-}
-function cancelDismiss(){
- clearTimeout(dismissTimer)
- clearTimeout(fadeTimer)
- dialog.classList.remove('leaving')
- dismissTimer=undefined
-}
-function scheduleDismiss(){
- if(!trackingPreview || dismissTimer!==undefined)return
- dismissTimer=setTimeout(()=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return dialog.close()
-  dialog.classList.add('leaving')
-  fadeTimer=setTimeout(()=>dialog.close(),200)
- },160)
-}
-function trackPreview(event){
- if(event.pointerType!=='mouse'||!dialog.open)return
- if(insidePreview(event)){
-  trackingPreview=true
-  cancelDismiss()
- }else scheduleDismiss()
-}
 dialog.onclose=()=>{
- cancelDismiss()
- trackingPreview=false
- dialog.removeEventListener('pointermove',trackPreview)
- document.documentElement.removeEventListener('mouseleave',scheduleDismiss)
  const frame=dialog.querySelector('.cook-preview,.pan')
  if(frame){dialog.append(frame.querySelector('img'));frame.remove()}
  dialog.classList.remove('project-view','zoomed')
@@ -194,7 +164,7 @@ dialog.onkeydown=e=>{
  if(e.key==='ArrowRight')goToPage(page+1)
 }
 for(const button of document.querySelectorAll('.shot')){
- button.onclick=event=>{
+ button.onclick=()=>{
   const i=cookbook.indexOf(button)
   if(i>=0)previewCookbook(i)
   else {
@@ -206,10 +176,5 @@ for(const button of document.querySelectorAll('.shot')){
   }
   dialog.classList.add('project-view')
   dialog.showModal()
-  if(event.detail && event.pointerType==='mouse'){
-   trackingPreview=insidePreview(event)
-   dialog.addEventListener('pointermove',trackPreview)
-   document.documentElement.addEventListener('mouseleave',scheduleDismiss)
-  }
  }
 }

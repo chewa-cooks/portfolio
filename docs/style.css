@@ -104,7 +104,9 @@ h1{font-size:clamp(3.45rem,13vw,4.6rem)}
 dialog img{max-height:78dvh;object-fit:contain}
 dialog{width:fit-content;max-width:94vw}
 dialog img{width:auto;max-width:100%}
-body:has(dialog[open]){overflow:hidden}
+/* Keep the page and fixed navigation aligned while a modal locks scrolling. */
+:root{scrollbar-gutter:stable}
+:root:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
 .project{grid-template-columns:74px 1fr 30px;gap:3px 12px}
 .project strong{font-size:1.65rem}
@@ -191,11 +193,11 @@ footer a:first-of-type{margin-right:26px}
 /* Project previews */
 dialog .zoom{display:none}
 dialog.project-view{color:var(--green)}
+dialog.project-view img{cursor:zoom-out}
 @media (prefers-reduced-motion:no-preference){
  .gallery .shot{transition:transform .4s ease,box-shadow .4s ease}
  .gallery .shot span{transition:background-color .36s ease}
  dialog.project-view,dialog.project-view::backdrop{transition:opacity .2s ease}
- dialog.project-view.leaving,dialog.project-view.leaving::backdrop{opacity:0}
  @starting-style{
   dialog.project-view[open],dialog.project-view[open]::backdrop{opacity:0}
  }
