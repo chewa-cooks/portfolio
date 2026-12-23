@@ -13,7 +13,7 @@ nav,.heading{justify-content:space-between}
 nav{height:82px}
 .brand{gap:10px;font-size:1.4rem;letter-spacing:-.05em;font-weight:800}
 .links{gap:clamp(20px,3.3vw,58px);font-size:.96rem;font-weight:650}
-.links a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
 .pill{background:var(--green);color:white;display:inline-block;border-radius:40px;font-size:.94rem;font-weight:700;padding:13px 25px;transition:background .2s}
 nav .pill{padding:10px 21px}
 .pill:hover{background:#286551}
@@ -52,13 +52,11 @@ small,.date{font-size:.88rem;color:#53695f}
 .shot img,.chart svg,dialog img{display:block;width:100%}
 .shot span{position:absolute;bottom:14px;right:14px;color:white;background:var(--green);font-size:.88rem;padding:8px 16px;border-radius:30px}
 .shot:hover span{background:#286551}
-.chart,footer{background:var(--green);color:white}
+.chart{background:var(--green);color:white}
 h3{font-size:2rem;margin:24px 0 10px}
 article p{color:#42594f}
 
 .highlights h3{margin-top:0;font-size:1.7rem}
-footer a{text-decoration:underline;text-underline-offset:4px}
-footer a:last-child{float:right}
 dialog{width:min(94%,1120px);border:none;border-radius:18px;padding:12px}
 dialog button{display:block;margin:0 10px 10px auto}
 dialog::backdrop{background:#09231edb}
@@ -168,7 +166,6 @@ dialog img{height:auto}
 .controls button,.manage button{padding:9px 12px}
 }
 
-footer a:first-of-type{margin-right:26px}
 #athena .gallery,#chewa .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #chewa .gallery{max-width:1000px;margin-inline:auto}
 #chewa .shot{aspect-ratio:420/768;border:1px solid #e6dfc9;background:#fff9eb}
@@ -179,8 +176,6 @@ footer a:first-of-type{margin-right:26px}
 @media(max-width:760px){
  #athena .gallery,#chewa .gallery{grid-template-columns:1fr}
  #chewa .gallery{max-width:390px}
- footer a{display:block;width:fit-content;margin:10px 0}
- footer a:last-child{float:none}
 }
 #chewa p a{text-decoration:underline;text-underline-offset:3px}
 .cook-preview{position:relative;width:min(42.65dvh,calc(94vw - 24px));aspect-ratio:420/768}

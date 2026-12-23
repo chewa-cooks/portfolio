@@ -37,7 +37,29 @@ small,.date,article p{color:var(--muted)}
 [data-theme=night] .bubble{background:#1c4049}
 [data-theme=night] .plus{border-color:#5e8081}
 [data-theme=night] .job button[aria-expanded=true],[data-theme=night] .project:hover strong{color:#a4e2ce}
-[data-theme=night] footer{background:#06141c}
+/* Contact */
+#contact{
+ position:relative;text-align:center;color:var(--ink);
+ background:linear-gradient(#ffcfab 0%,#ffddb8df 36%,#ffac7140 74%,#412a3038),url(lake.webp) center bottom/100% 100% no-repeat
+}
+[data-theme=night] #contact{
+ background:linear-gradient(#021321,#031a2bce 40%,#031a2b44 80%),url(moon.webp) center bottom/100% 100% no-repeat
+}
+#contact .block{padding:clamp(54px,5vw,86px) 0 clamp(120px,12vw,210px)}
+#contact h2{font-size:clamp(2.75rem,6vw,5.5rem);margin-bottom:16px}
+#contact p{max-width:40ch;margin:auto;text-wrap:balance;font-size:clamp(1rem,1.4vw,1.2rem)}
+.contact-links{display:flex;justify-content:center;gap:12px;margin:26px 0}
+#contact a{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;background:var(--glass);color:var(--ink);font-weight:700}
+.contact-links a{gap:10px;padding:11px clamp(16px,2vw,26px);font-size:.95rem}
+.contact-links span{font:20px Arial}
+#contact .contact-links a:first-child{background:var(--button);color:var(--label)}
+#contact a:hover{filter:brightness(1.12);box-shadow:0 3px 12px #09231e33}
+.signature{font:italic 400 2rem/1.2 DM,Georgia,serif;letter-spacing:-.045em;transform:rotate(-4deg);width:fit-content;margin:auto}
+.to-top{position:absolute;bottom:24px;right:5%;width:46px;height:46px}
+@media(max-width:760px){
+ #contact,[data-theme=night] #contact{background-size:100% 100%,auto 76%;background-position:center,68% bottom}
+ .contact-links{gap:8px}
+}
 [data-theme=night] .manage button:not(:first-child):hover,[data-theme=night] .controls button:hover{background:#24515a}
 dialog,dialog.project-view{background:var(--paper);color:var(--ink)}
 #jobs{padding-left:34px;position:relative}
