@@ -54,7 +54,6 @@ small,.date,article p{color:var(--muted)}
 .contact-links span{font:20px Arial}
 #contact .contact-links a:first-child{background:var(--button);color:var(--label)}
 #contact a:hover{filter:brightness(1.12);box-shadow:0 3px 12px #09231e33}
-.signature{font:italic 400 2rem/1.2 DM,Georgia,serif;letter-spacing:-.045em;transform:rotate(-4deg);width:fit-content;margin:auto}
 .to-top{position:absolute;bottom:24px;right:5%;width:46px;height:46px}
 @media(max-width:760px){
  #contact,[data-theme=night] #contact{background-size:100% 100%,auto 76%;background-position:center,68% bottom}
